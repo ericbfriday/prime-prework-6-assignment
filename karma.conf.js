@@ -72,7 +72,12 @@ module.exports = function(config) {
 
     // start these browsers
     // available browser launchers: https://npmjs.org/browse/keyword/karma-launcher
-    browsers: ['PhantomJS'],
+    browsers: ['jsdom'],
+
+    // without this jsdom reports the page as hidden and jQuery skips animations
+    jsdomLauncher: {
+      jsdom: { pretendToBeVisual: true }
+    },
 
     // Continuous Integration mode
     // if true, Karma captures browsers, runs the tests and exits
